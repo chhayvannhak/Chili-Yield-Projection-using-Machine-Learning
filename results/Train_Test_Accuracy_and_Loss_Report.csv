@@ -1,0 +1,15 @@
+Task,Model,Train_Samples,Test_Samples,Train_Accuracy_%,Test_Accuracy_%,5Fold_CV_Accuracy_%,Train_R2,Test_R2,5Fold_CV_R2,Train_Loss_NormMSE,Test_Loss_NormMSE,Train_RMSE,Test_RMSE,Train_MAE,Test_MAE
+Stage 1: Early -> 60DAT Fruits/ha (N=66 Real),0_Baseline_Mean,51,15,47.6,40.65,44.43,0.0,-0.0134,-0.0091,1.0,2.0696,294228.3,423283.7,246858.5,325330.6
+Stage 1: Early -> 60DAT Fruits/ha (N=66 Real),1_Ridge_Linear,51,15,66.65,57.85,49.34,0.5468,0.4168,0.1868,0.4532,1.191,198084.9,321105.6,159817.7,244006.5
+Stage 1: Early -> 60DAT Fruits/ha (N=66 Real),2_Huber_Robust,51,15,58.01,50.23,49.48,0.266,0.2726,0.1909,0.734,1.4855,252073.1,358606.3,204543.1,280968.0
+Stage 1: Early -> 60DAT Fruits/ha (N=66 Real),3_RandomForest,51,15,75.38,63.68,58.63,0.7626,0.5149,0.3607,0.2374,0.9906,143344.9,292848.7,113445.4,219186.1
+Stage 1: Early -> 60DAT Fruits/ha (N=66 Real),4_ExtraTrees,51,15,82.19,75.81,67.79,0.8357,0.6356,0.4817,0.1643,0.7443,119269.0,253833.5,88518.8,171284.5
+Stage 1: Early -> 60DAT Fruits/ha (N=66 Real),5_GradientBoosting,51,15,78.75,69.04,61.06,0.7925,0.5448,0.3281,0.2075,0.9297,134038.8,283690.1,102427.8,208488.1
+Stage 1: Early -> 60DAT Fruits/ha (N=66 Real),6_Tuned_ExtraTrees_GridSearchCV,51,15,89.57,77.95,67.06,0.9326,0.641,0.4673,0.0674,0.7331,76413.6,251922.3,51096.8,164360.6
+Stage 2: FruitSet -> Harvest Yield kg/ha (N=45 Real),0_Baseline_Mean,35,10,40.88,16.91,35.18,0.0,-0.0002,-0.0072,1.0,1.2099,6088.2,6696.7,4980.9,6304.7
+Stage 2: FruitSet -> Harvest Yield kg/ha (N=45 Real),1_Ridge_Linear,35,10,91.4,82.29,86.23,0.9648,0.9539,0.9407,0.0352,0.0557,1142.9,1437.0,876.1,1304.3
+Stage 2: FruitSet -> Harvest Yield kg/ha (N=45 Real),2_Huber_Robust,35,10,91.7,80.84,84.13,0.9636,0.949,0.9207,0.0364,0.0617,1161.1,1512.4,826.1,1269.7
+Stage 2: FruitSet -> Harvest Yield kg/ha (N=45 Real),3_RandomForest,35,10,93.62,85.28,87.32,0.9593,0.8782,0.8609,0.0407,0.1474,1228.7,2337.3,833.7,1625.5
+Stage 2: FruitSet -> Harvest Yield kg/ha (N=45 Real),4_ExtraTrees,35,10,95.26,86.08,87.78,0.9838,0.8961,0.8838,0.0162,0.1256,775.3,2158.0,536.5,1547.4
+Stage 2: FruitSet -> Harvest Yield kg/ha (N=45 Real),5_GradientBoosting,35,10,93.69,81.44,86.06,0.9779,0.9042,0.8793,0.0221,0.1159,905.7,2073.0,672.2,1665.4
+Stage 2: FruitSet -> Harvest Yield kg/ha (N=45 Real),6_Tuned_ExtraTrees_GridSearchCV,35,10,96.04,86.72,88.04,0.9875,0.905,0.8848,0.0125,0.1149,681.1,2063.4,463.6,1467.7
