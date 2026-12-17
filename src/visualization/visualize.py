@@ -49,7 +49,16 @@ def _plot_pred_vs_actual(ax, stage: dict) -> None:
 
 def _plot_importance(ax, pipeline, features: list[str]) -> None:
     est = pipeline.named_steps["model"]
-    vals = est.feature_importances_ if hasattr(est, "feature_importances_") else np.abs(est.coef_)
+    if hasattr(est, "feature_importances_"):
+        vals = est.feature_importances_
+    elif hasattr(est, "coef_"):
+        vals = np.abs(est.coef_)
+    elif hasattr(est, "estimators_"):
+        # VotingRegressor: average feature_importances_ across tree sub-estimators
+        imps = [e.feature_importances_ for e in est.estimators_ if hasattr(e, "feature_importances_")]
+        vals = np.mean(imps, axis=0) if imps else np.ones(len(features)) / len(features)
+    else:
+        vals = np.ones(len(features)) / len(features)
     nice_names = {
         "survival_7dat_pct": "Plant Survival (%)",
         "vigor_30dat_mean": "Plant Vigor Score (1-5)",

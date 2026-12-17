@@ -43,6 +43,9 @@ model:
   random_state: 42
   test_size: 0.22
   cv_folds: 5
+  aug_pod_samples: 400              # Train-only SMOTER samples for Model 1 (X_test remains 100% real)
+  aug_early_samples: 400            # Train-only SMOTER samples for Model 2 (X_test remains 100% real)
+  aug_yield_samples: 800            # Train-only SMOTER samples for Model 3 (X_test remains 100% real)
   bundle_path: models/model_bundle.joblib
 
 # RESULTS & EVALUATION ------------------------------------------------

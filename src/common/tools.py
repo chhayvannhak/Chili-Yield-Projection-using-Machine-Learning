@@ -54,23 +54,37 @@ def calc_metrics(y_true: np.ndarray, y_pred: np.ndarray, scale_std: float | None
     }
 
 
-def benchmark_row(task: str, model_name: str, n_train: int, n_test: int, m_tr: dict, m_te: dict, m_cv: dict) -> dict:
-    """Standard benchmark row comparing Train, Unseen Test, and 5-Fold CV performance."""
-    return {
+def benchmark_row(
+    task: str,
+    model_name: str,
+    n_train: int,
+    n_test: int,
+    m_tr: dict,
+    m_cv_tr: dict,
+    m_te: dict,
+    m_grp: dict | None = None,
+) -> dict:
+    """Zero-leakage benchmark row: Train (real), 5-Fold CV (on X_train only), GroupKFold CV, & Untouched Holdout Test."""
+    row = {
         "Task": task,
         "Model": model_name,
         "Train_Samples": n_train,
         "Test_Samples": n_test,
         "Train_Accuracy_%": m_tr["Accuracy_%"],
+        "Train_5Fold_CV_Accuracy_%": m_cv_tr["Accuracy_%"],
+        "GroupKFold_CV_Accuracy_%": m_grp["Accuracy_%"] if m_grp else np.nan,
         "Test_Accuracy_%": m_te["Accuracy_%"],
-        "5Fold_CV_Accuracy_%": m_cv["Accuracy_%"],
         "Train_R2": m_tr["R2"],
+        "Train_5Fold_CV_R2": m_cv_tr["R2"],
+        "GroupKFold_CV_R2": m_grp["R2"] if m_grp else np.nan,
         "Test_R2": m_te["R2"],
-        "5Fold_CV_R2": m_cv["R2"],
         "Train_Loss_NormMSE": m_tr["Norm_MSE_Loss"],
+        "Train_5Fold_CV_NormMSE": m_cv_tr["Norm_MSE_Loss"],
         "Test_Loss_NormMSE": m_te["Norm_MSE_Loss"],
-        "Train_RMSE": m_tr["RMSE"],
-        "Test_RMSE": m_te["RMSE"],
         "Train_MAE": m_tr["MAE"],
+        "Train_5Fold_CV_MAE": m_cv_tr["MAE"],
+        "GroupKFold_CV_MAE": m_grp["MAE"] if m_grp else np.nan,
         "Test_MAE": m_te["MAE"],
+        "Test_RMSE": m_te["RMSE"],
     }
+    return row
