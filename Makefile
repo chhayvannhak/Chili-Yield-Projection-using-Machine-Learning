@@ -1,45 +1,42 @@
-#---------------------------------------------------------------
-# Damnak Troyoeung chili yield pipeline
-# Windows without `make`: run the same commands with
-#   .venv\Scripts\python.exe -m src.pipeline [step ...]
-#---------------------------------------------------------------
-PYTHON ?= python
+#---------------------------------------------------
+# Targets to run the model pipeline
+# (Standardized after kylebradbury/ml-project-structure-demo)
+# Windows PowerShell users: run the same commands with .\.venv\Scripts\python.exe
+#---------------------------------------------------
+PYTHON ?= .\.venv\Scripts\python.exe
 
-# Re-download NASA POWER daily climate (overwrites data/raw cache)
+# Download / refresh NASA POWER & WorldVeg data
 download:
 	$(PYTHON) -m src.data.download
 
-# Clean field sheet + engineer block features -> data/processed/
+# Clean field sheet + build features -> data/processed/
 preprocess:
 	$(PYTHON) -m src.preprocess.build_features
 
-# Benchmark, tune and save the two-stage model -> models/, results/
+# Train, benchmark & save model bundle -> models/, results/
 train:
 	$(PYTHON) -m src.model.train
 
-# Score all blocks + Engine A 7-day forecast -> results/
+# Predict yield & freeze forecast -> results/predictions.csv + actual_harvest_input.csv
 predict:
 	$(PYTHON) -m src.model.predict
 
-# Diagnostics figure -> reports/figures/
+# Evaluate predictions against real harvested weights -> results/real_harvest_evaluation.csv
+evaluate:
+	$(PYTHON) -m src.evaluate.evaluate
+
+# Produce diagnostic & evaluation figures -> reports/figures/
 visualize:
 	$(PYTHON) -m src.visualization.visualize
 
-# Zone board + weekly Excel report -> reports/
-report:
-	$(PYTHON) -m src.report.board_report
-
-# Run everything (default)
-all: preprocess train predict visualize report
+# Run all steps end-to-end
+all: preprocess train predict evaluate visualize
 
 .DEFAULT_GOAL := all
-.PHONY: download preprocess train predict visualize report all clean clean-results
+.PHONY: download preprocess train predict evaluate visualize all clean clean-results
 
-#---------------------------------------------------------------
-# Cleaning
-#---------------------------------------------------------------
 clean:
 	find . -type d -name "__pycache__" -prune -exec rm -rf {} +
 
 clean-results:
-	rm -rf data/processed/* models/* results/* reports/figures/* reports/*.xlsx
+	rm -rf data/interim/* data/processed/* models/* results/* reports/figures/*

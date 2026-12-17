@@ -1,0 +1,28 @@
+{
+  "status": "PENDING_FUTURE_HARVEST",
+  "frozen_blocks_predicted": 98,
+  "harvested_blocks_evaluated": 0,
+  "where_to_enter_real_yields": "data/processed/actual_harvest_input.csv",
+  "upcoming_harvest_schedule": [
+    {
+      "harvest_month": "2026-09",
+      "blocks": 19,
+      "predicted_total_yield_kg": 120033.3
+    },
+    {
+      "harvest_month": "2026-10",
+      "blocks": 26,
+      "predicted_total_yield_kg": 115210.5
+    },
+    {
+      "harvest_month": "2026-11",
+      "blocks": 36,
+      "predicted_total_yield_kg": 167012.7
+    },
+    {
+      "harvest_month": "2026-12",
+      "blocks": 17,
+      "predicted_total_yield_kg": 83789.0
+    }
+  ]
+}

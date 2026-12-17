@@ -3,6 +3,6 @@ Z07_A18_B2,75 DAT,"Fruit diameter typo [11.1, 0.1] cm removed"
 Z07_A23_B2,30 DAT,Canopy B outlier 69.3 cm winsorized
 Z06_B19_B1,75 DAT,Fruit length typo [2.0] cm removed
 Z06_B22_B1,75 DAT,Fruit diameter typo [6.0] cm removed
-Z06_B27_B1,60 DAT,Block is only 40 DAT (planted 2026-10-17); unanchored 45/60 DAT entries ignored
+Z06_B27_B1,60 DAT,Block is only 40 DAT; unanchored 45/60 DAT entries ignored
 Z04_B35_B1,7 DAT,Stand sum 18.0+1.0 != 20
 Z02_B43_B1,7 DAT,Stand sum 17.0+2.0 != 20

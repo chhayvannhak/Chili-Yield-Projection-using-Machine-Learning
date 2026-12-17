@@ -1,60 +1,60 @@
 # =====================================================================
-# Damnak Troyoeung (Red Sky 86 F1) - Chili Yield ML Pipeline config
-# All paths are relative to the project root.
+# Red Sky 86 (Damnak Troyoeung) - Standardized ML Project Configuration
+# Structure aligned with: kylebradbury/ml-project-structure-demo
 # =====================================================================
 
-# FARM ----------------------------------------------------------------
 farm:
   name: Damnak Troyoeung
   lat: 12.140874
   lon: 104.0848521
   elevation_m: 148
-  as_of_date: "2026-11-26"          # Last observation date (forecast reference)
+  as_of_date: "2026-11-26"
 
-# AGRONOMY (Tan Loc Phat RED SKY 86 F1 breeder constants) ------------
 agronomy:
   gdd_base_c: 12.8
   gdd_cap_c: 30.0
-  plants_per_ha: 36000.0            # 0.8 m bed x 0.35 m plant (single row)
+  plants_per_ha: 36000.0            # Single-row Tan Loc Phat guide (0.8 m x 0.35 m)
   block_area_ha: 0.89
-  spec_length_cm: 7.15              # Midpoint of 6.5-7.8 cm
-  spec_diam_cm: 1.15                # Midpoint of 1.1-1.2 cm
-  spec_pod_weight_g: 13.5
+  worldveg_ref_plants_per_ha: 29500.0
+  spec_length_cm: 7.15
+  spec_diam_cm: 1.15
   warm_night_tmin_c: 24.2
-  first_pick_gdd: 920.0             # Cumulative GDD to first pick
+  first_pick_gdd: 920.0
   forecast_gdd_per_day: 13.5
 
-# NASA POWER API (used only with --refresh-nasa) ----------------------
 nasa_power:
   url: https://power.larc.nasa.gov/api/temporal/daily/point
   parameters: T2M_MAX,T2M_MIN,T2M,T2MDEW,RH2M,PRECTOTCORR,ALLSKY_SFC_SW_DWN,WS2M,GWETTOP,GWETROOT
   start: "20230101"
   end: "20261126"
 
-# DATA ----------------------------------------------------------------
+# DATA PATHS ----------------------------------------------------------
 data:
-  field_sheet: data/raw/QC_Chili_Planting_DNTY_Testing.csv
-  nasa_power: data/raw/NASA_POWER_Damnak_Troyoeung_Daily.csv
-  soilgrids: data/raw/SoilGrids_Damnak_Troyoeung_Profile.json
-  blocks: data/processed/blocks_dataset.csv
-  anomalies: data/processed/data_anomalies.csv
+  raw_field_sheet: data/raw/QC_Chili_Planting_DNTY_Testing.csv
+  raw_worldveg: data/raw/WorldVeg_Capsicum_Trials.csv
+  raw_nasa_power: data/raw/NASA_POWER_Damnak_Troyoeung_Daily.csv
+  raw_soilgrids: data/raw/SoilGrids_Damnak_Troyoeung_Profile.json
+  interim_anomalies: data/interim/data_anomalies.csv
+  processed_blocks: data/processed/blocks_dataset.csv
+  actual_harvest_input: data/processed/actual_harvest_input.csv
 
 # MODEL ---------------------------------------------------------------
 model:
   random_state: 42
   test_size: 0.22
   cv_folds: 5
-  min_weighed_blocks: 15            # Switch target to Stage 8 kg/ha once this many blocks are weighed
-  bundle_path: models/dnty_chili_ml_models.joblib
+  bundle_path: models/model_bundle.joblib
 
-# RESULTS -------------------------------------------------------------
+# RESULTS & EVALUATION ------------------------------------------------
 results:
-  benchmark: results/Train_Test_Accuracy_and_Loss_Report.csv
+  benchmarks: results/train_test_benchmarks.csv
   diagnostics: results/training_diagnostics.joblib
-  predictions: results/block_predictions.csv
-  stage8_eval: results/stage8_test_metrics.json
+  predictions: results/predictions.csv
+  zone_summary: results/zone_predictions.csv
+  evaluation_report: results/real_harvest_evaluation.csv
+  evaluation_summary: results/real_harvest_summary.json
 
-# REPORTS -------------------------------------------------------------
-reports:
-  board_excel: reports/RedSky86_Weekly_Board_Report.xlsx
-  diagnostics_figure: reports/figures/train_vs_test_accuracy_and_loss.png
+# VISUALIZATION -------------------------------------------------------
+visualization:
+  diagnostics_figure: reports/figures/model_diagnostics.png
+  future_eval_figure: reports/figures/predicted_vs_real_harvest.png
